@@ -1,0 +1,63 @@
+name: Build Android APK
+
+# Runs automatically every time you push to the "main" branch.
+# It compiles a release APK and attaches it to a GitHub Release.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # lets you re-run the build manually from the Actions tab
+
+permissions:
+  contents: write # needed to create the GitHub Release
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generate Android project files
+        # `flutter create` generates the android/ folder (Gradle files, icons,
+        # MainActivity, gradle wrapper). It can overwrite files, so we back up
+        # lib/ and pubspec.yaml first and restore them right after.
+        run: |
+          cp -r lib /tmp/lib_backup
+          cp pubspec.yaml /tmp/pubspec.yaml.bak
+          flutter create --org com.iptv --project-name iptv_app --platforms=android .
+          cp -r /tmp/lib_backup/. lib/
+          cp /tmp/pubspec.yaml.bak pubspec.yaml
+
+      - name: Apply TV manifest and banner artwork
+        run: |
+          cp android_manifest/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+          cp android_res/drawable/banner.xml android/app/src/main/res/drawable/banner.xml
+          cp android_res/drawable/ic_play_banner.xml android/app/src/main/res/drawable/ic_play_banner.xml
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Publish APK to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-build-${{ github.run_number }}
+          name: IPTV APK (build ${{ github.run_number }})
+          body: |
+            Automatic build from commit ${{ github.sha }}.
+
+            **Download page (GitHub Pages):** https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+
+            **Firestick install:** open the Downloader app and enter the Pages URL above,
+            or download `app-release.apk` below directly.
+          files: build/app/outputs/flutter-apk/app-release.apk
