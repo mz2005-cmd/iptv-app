@@ -36,11 +36,11 @@ jobs:
           cp -r /tmp/lib_backup/. lib/
           cp /tmp/pubspec.yaml.bak pubspec.yaml
 
-      - name: Apply TV manifest and banner artwork
+      - name: Apply TV manifest, banner, and app icon
         run: |
           cp android_manifest/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
-          cp android_res/drawable/banner.xml android/app/src/main/res/drawable/banner.xml
-          cp android_res/drawable/ic_play_banner.xml android/app/src/main/res/drawable/ic_play_banner.xml
+          # Copies drawable/ and mipmap-anydpi-v26/ (banner + launcher icons)
+          cp -r android_res/. android/app/src/main/res/
 
       - name: Install dependencies
         run: flutter pub get
