@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPTV App — Download</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top, #2a0a0d 0%, #0b0b0b 60%);
+      color: #fff;
+      text-align: center;
+      padding: 24px;
+    }
+    .card { max-width: 560px; }
+    .logo {
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: #E50914;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+    p { color: #bbb; font-size: 16px; line-height: 1.6; margin-bottom: 28px; }
+    .btn {
+      display: inline-block;
+      background: #E50914;
+      color: #fff;
+      text-decoration: none;
+      font-size: 22px;
+      font-weight: 700;
+      padding: 18px 48px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(229, 9, 20, 0.4);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { background: #f6121d; transform: translateY(-2px); }
+    .note { margin-top: 24px; font-size: 13px; color: #777; }
+    .note code {
+      background: #1c1c1c;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #ddd;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">IPTV</div>
+    <h1>Free Live TV for Android &amp; Firestick</h1>
+    <p>
+      Download the latest APK below. On your Firestick, open the
+      <strong>Downloader</strong> app and type this page's address into the URL bar.
+    </p>
+    <!--
+      IMPORTANT: Replace USERNAME/REPO below with your actual GitHub username
+      and repository name after you create the repo. The link below always
+      points at the newest release's app-release.apk automatically.
+    -->
+    <a class="btn" href="https://github.com/USERNAME/REPO/releases/latest/download/app-release.apk">
+      ⬇ Download APK
+    </a>
+    <p class="note">
+      Direct link:
+      <code>https://github.com/USERNAME/REPO/releases/latest/download/app-release.apk</code>
+    </p>
+  </div>
+</body>
+</html>
