@@ -6,7 +6,7 @@ name: Build Android APK
 on:
   push:
     branches: [main]
-  workflow_dispatch: # lets you re-run the build manually from the Actions tab
+  workflow_dispatch: # lets you re-run the build manually from the Actions tab.
 
 permissions:
   contents: write # needed to create the GitHub Release
